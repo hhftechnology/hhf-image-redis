@@ -8,7 +8,7 @@ Rootless scratch packaging built from exact Redis core 8\.12\.2 source with TLS 
 **Source recipe only. No published HHF image is claimed by this documentation.**
 
 Test results below apply only to the reviewed recipe commit, not to a later build or release.
-Reviewed recipe: [`734d2ca7fc3e7867e42419e8e43d2eeaf78d26e0`](https://github.com/hhftechnology/hhf-image-redis/tree/734d2ca7fc3e7867e42419e8e43d2eeaf78d26e0).
+Reviewed recipe: [`2bc64fcd5f3f5d119f39ff8923ae125cb2d2c666`](https://github.com/hhftechnology/hhf-image-redis/tree/2bc64fcd5f3f5d119f39ff8923ae125cb2d2c666).
 
 ## Provenance and license
 
@@ -32,7 +32,7 @@ Reviewed recipe: [`734d2ca7fc3e7867e42419e8e43d2eeaf78d26e0`](https://github.com
 Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
 
 ```sh
-git worktree add --detach ../hhf-image-redis-reviewed 734d2ca7fc3e7867e42419e8e43d2eeaf78d26e0
+git worktree add --detach ../hhf-image-redis-reviewed 2bc64fcd5f3f5d119f39ff8923ae125cb2d2c666
 ```
 
 **default:**
@@ -48,7 +48,9 @@ git worktree add --detach ../hhf-image-redis-reviewed 734d2ca7fc3e7867e42419e8e4
 ## Verification evidence
 
 - **PASS** — Staged native AMD64 runtime scope: Local AMD64 exact old\-to\-new upgrade, protected authenticated commands, string/hash/list persistence, cold backup/restart/rollback, in\-memory non\-persistence, internal replica, TLS SAN verified\. Actual native ARM64 and hosted exact scan pending\.
-- **PENDING** — Hosted exact native runtime and vulnerability gate: No hosted evidence yet; release held until all licensing, security, signing, registry, native proof and publication authorization gates clear\.
+- **PASS** — [Hosted native AMD64 and ARM64 runtime acceptance](https://github.com/hhftechnology/hhf-image-redis/actions/runs/52944424476): Exact source recipe 2bc64fcd5f3f5d119f39ff8923ae125cb2d2c666: Native AMD64 and ARM64 exact core\-only source build, missing password rejection, authenticated health, anonymous command rejection, command round trip and persistent key after restart\. Previous exact local AMD64 old/new upgrade, cold backup/rollback, in\-memory and internal replication with TLS SAN verification are separate staged evidence\.
+- **HOLD** — [Hosted exact\-image SBOM and strict vulnerability gate](https://github.com/hhftechnology/hhf-image-redis/actions/runs/52944424476): Both scans refused 2 Critical, 1 High, 1 Low each; 3 distinct High/Critical IDs\. CVE\-2026\-156562 affects built\-in vector sets through 8\.12\.2; two CPE scope mismatches are not waived\. 3 SBOM packages omit known runtime glibc/OpenSSL closure\. AGPL and actual patched scan remain held\.
+- **HOLD** — Release approval and redistribution: Native AMD64 and ARM64 authenticated command/persistence smoke passed; strict scan refused 2 Critical and 1 High each\. Redis CVE\-2026\-156562 affects built\-in vector sets in 8\.12\.2; two likely CPE mismatches remain unwaived\. SBOM misses known glibc/OpenSSL closure; signed source descriptors, AGPL offer and release gates held\.
 
 ## Runtime interface
 
@@ -86,7 +88,7 @@ The optional build section is for local development builds, not proof of the exa
 Ports bind to loopback only. Provide required environment values securely in your shell; do not commit them.
 This example reflects the reviewed test settings, not production acceptance.
 
-**Runtime coverage:** Staged local AMD64 runtime smoke used a read\-only root, no new privileges, no capabilities, tmpfs and persistent named volume; generated Compose config checked separately\. Host mapping and actual Compose runtime must be validated; no published image\.
+**Runtime coverage:** Exact hosted dual\-native container smoke and prior constrained local evidence passed; generated Compose config passed using synthetic operator values\. Standalone Compose runtime, external host mapping and production configuration remain unverified\.
 
 ```sh
 # Run from this documentation checkout, not the detached worktree.
